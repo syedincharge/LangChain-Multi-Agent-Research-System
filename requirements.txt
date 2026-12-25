@@ -3,6 +3,7 @@ langchain
 langchain-core
 langchain-community
 langchain-openai
+langchain-ollama
 streamlit
 # Tavily Search Tool
 tavily-python
