@@ -1,5 +1,17 @@
+# Core LLM + Langchain ecosystem
 langchain
+langchain-core
+langchain-community
+langchain-openai
+streamlit
+# Tavily Search Tool
 tavily-python
+#Web scraping
 beautifulsoup4
+readability-lxml
+trafilatura
 requests
+lxml
+
+#Envirunment variables
 python-dotenv
