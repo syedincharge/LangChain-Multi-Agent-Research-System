@@ -3,13 +3,13 @@
 from langchain_multi_agent_research_system.agents.agents import build_search_agent, build_reader_agent, writer_chain, critic_chain
 
 
-def run_research_pipeline(topic: str, on_step=lambda step: None) -> dict:
-    """Run all four steps. on_step is called with the step number as each one starts."""
+def run_research_pipeline(topic: str, on_step=lambda step, state: None) -> dict:
+    """Run all four steps. on_step is called with the step number and the state so far as each one starts."""
 
     state = {}
 
     #search agent working
-    on_step(1)
+    on_step(1, state)
     print("\n"+" ="*50)
     print("step 1 - search agent is working ...")
     print("="*50)
@@ -29,7 +29,7 @@ def run_research_pipeline(topic: str, on_step=lambda step: None) -> dict:
 
 
     # step 2 - reader agent
-    on_step(2)
+    on_step(2, state)
 
     print("\n"+" ="*50)
     print("step 2 - Reader agent is scraping top resources ...")
@@ -48,7 +48,7 @@ def run_research_pipeline(topic: str, on_step=lambda step: None) -> dict:
 
 
     # step 3 - writer chain
-    on_step(3)
+    on_step(3, state)
 
     print("\n"+" ="*50)
     print("step 3 - Writer is drafting the report ...")
@@ -68,7 +68,7 @@ def run_research_pipeline(topic: str, on_step=lambda step: None) -> dict:
 
 
     # step 4 - critic chain
-    on_step(4)
+    on_step(4, state)
 
     print("\n"+" ="*50)
     print("step 4 - critic is reviewing the report ...")
